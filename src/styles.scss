@@ -1,0 +1,392 @@
+@use '@angular/material' as mat;
+
+$scrollbar-width: 19px;
+
+$border: rgb(125, 125, 125);
+
+$bg-color-prim-l: rgb(219, 219, 219);
+$bg-color-snd-l: rgb(255, 255, 255);
+$color-l: black;
+
+$bg-color-prim-d: rgb(15, 15, 15);
+$bg-color-snd-d: rgb(33, 33, 36);
+$color-d: white;
+
+$color-link: rgb(103, 103, 255);
+$color-link-v: rgb(72, 72, 179);
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  line-height: 10px;
+  height: 100%;
+  margin: 0;
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+  text-wrap-style: pretty;
+  line-height: 1;
+
+  color-scheme: light;
+  @include mat.theme((
+    color: mat.$azure-palette,
+    typography: Roboto,
+    density: 0
+  ));
+}
+
+html{
+  overflow-x: hidden;
+  overflow-y: scroll;
+
+  scrollbar-color: black var(--mat-sys-surface);
+  background: var(--mat-sys-surface);
+}
+
+body {
+  background: var(--mat-sys-surface);
+  color: var(--mat-sys-on-surface);
+  transition: all 1s ease-in-out;
+}
+
+html.dark{
+  scrollbar-color: $color-d $bg-color-snd-d !important;
+  background-color: $bg-color-prim-d !important;
+
+  body{
+    color-scheme: dark !important;
+  }
+}
+
+app-root, app-navbar, mat-sidenav-container{
+  display: block;
+  overflow-y: visible;
+}
+
+.page{
+  min-height: calc(100dvh - (61px + 6rem + 2px));
+  height: auto;
+  width: 80vw;
+  max-width: 1400px;
+  margin-inline: auto;
+  margin-block: 2rem;
+  padding-inline: 2rem;
+  padding-block: 1rem;
+}
+
+.main-spinner{
+  background-color: $bg-color-snd-l;
+  width: 100dvw;
+  height: 100dvh;
+  position: absolute;
+  z-index: 10000;
+}
+
+.center{
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.button-only-icon{
+  min-width: unset;
+  @include mat.button-overrides((
+    filled-horizontal-padding: 0,
+    outlined-horizontal-padding: 0
+  ));
+}
+
+.button-warn{
+  transition: 0.2s all;
+  @include mat.button-overrides((
+    filled-container-color: red,
+    filled-label-text-color: white,
+    filled-state-layer-color: red,
+    filled-ripple-color: rgb(160, 0, 0),
+
+    outlined-label-text-color: red,
+    outlined-outline-color: red,
+    outlined-ripple-color: rgb(255, 100, 100)
+  ));
+}
+
+.button-warn:hover{
+  transition: 0.2s all;
+  @include mat.button-overrides((
+    filled-container-color: rgb(210, 0, 0),
+    outlined-label-text-color: rgb(210, 0, 0),
+    outlined-outline-color: rgb(210, 0, 0),
+  ));
+}
+
+.center-spinner{
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.placeholders{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.mat-typography{
+  min-width: 90vw;
+  min-height: 100dvh;
+  background-color: $bg-color-prim-l;
+  color: $color-l;
+}
+
+a:link{
+  color: var(--mat-sys-primary);
+}
+a:visited{
+  color: var(--mat-sys-primary);
+}
+
+.page, .photo-card, .photo-page, .admin-photo-card{
+  background-color: $bg-color-snd-l;
+  border-radius: 10px;
+  box-shadow: 0 0 20px $color-l;
+  border: $color-l 1px solid;
+}
+
+.admin-photo-card{
+  position: relative !important;
+  margin: 2vw !important;
+  border-radius: 10px !important;
+  padding: 1vw !important;
+  min-width: 16rem !important;
+  width: 100% !important;
+  max-width: 16rem !important;
+  min-height: 9rem !important;
+  max-height: 9rem !important;
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  transition: all 0.2s ease-in-out !important;
+}
+
+.admin-photo-card:hover{
+  transform: scale(1.025);
+}
+
+.site{
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1rem;
+}
+
+.menu{
+  padding: .5rem;
+}
+
+.mat-mdc-menu-content{
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.field {
+  display: block;
+  margin: auto;
+  max-width: 500px;
+}
+
+.submit{
+  display: block;
+  margin: auto;
+}
+
+.mat-mdc-tab-links{
+  height: 100%;
+}
+
+.table-field{
+  padding-top: 5px;
+  padding-bottom: 5px;
+
+  .mat-mdc-form-field-bottom-align{
+    display: none !important;
+  }
+}
+
+.page-title{
+  width: 100%;
+  border-bottom: 1px $color-l solid;
+}
+
+.winner {
+  color: green;
+}
+
+.looser {
+  color: red;
+}
+
+.photos{
+  height: max-content;
+}
+
+.photos-list{
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  width: 100%;
+  margin: auto;
+}
+
+.photo{
+  aspect-ratio: 16/9;
+
+  width: 70vw;
+  max-width: 400px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.photo-card{
+  margin: 2vw;
+  border-radius: 10px;
+
+  position: relative;
+  object-fit: scale-down;
+  transition: all .5s ease-in-out;
+}
+
+.matches-list{
+  display: flex;
+  flex-direction: column;
+  gap: 1rem
+}
+
+.match-card{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+
+  div{
+    display: flex;
+    width: 100%;
+    justify-content: center;
+  }
+
+  .match{
+    display: flex;
+    flex-direction: row;
+
+  }
+}
+
+.photo-card:hover{
+  cursor: pointer;
+  transition: all .5s ease-in-out;
+  transform: scale(1.05);
+}
+
+.NgxEditor, .NgxEditor__MenuBar {
+  color: inherit !important;
+  background-color: inherit !important;
+}
+
+.NgxEditor__Popup{
+  color: $color-l !important;
+  background-color: $bg-color-snd-l !important;
+  font-family: inherit;
+
+  input{
+    color: $color-l !important;
+    background-color: $bg-color-snd-l !important;
+    border-radius: 10px;
+  }
+
+  button{
+    color: $color-l !important;
+    background-color: $bg-color-snd-l !important;
+    border-radius: 10px;
+  }
+}
+
+.m-0{
+  margin: 0 !important;
+}
+
+@media only screen and (max-width: 1250px) {
+  .photo-card{
+    max-width: 350px;
+  }
+}
+
+@media only screen and (max-width: 750px) {
+  .page{
+    margin: 0;
+    width: auto;
+    box-shadow: none !important;
+    border: none !important;
+    border-radius: 0 !important;
+    min-height: calc(100dvh - 61px);
+    padding: 1rem;
+    max-height: unset;
+  }
+
+  .team-table{
+    overflow-x: scroll;
+    display: block;
+  }
+
+  .photo-card{
+    max-width: 100%;
+  }
+}
+
+.dark{
+  color: $color-d !important;
+
+  .page-title{
+    border-color: $color-d !important;
+  }
+
+  .main-spinner{
+    background-color: $bg-color-snd-d !important;
+  }
+
+  .mat-typography{
+    background-color: $bg-color-prim-d !important;
+    color: $color-d !important;
+  }
+
+  .page, .photo-page, .admin-photo-card, .photo-card{
+    background-color: $bg-color-snd-d !important;
+    box-shadow: 0 0 20px $color-d !important;
+    border-color: $color-d !important;
+  }
+
+  .navbar{
+    background-color: $bg-color-snd-d !important;
+    border-bottom: 1px solid $color-d !important;
+    width: 100%;
+  }
+
+  .mat-mdc-checkbox .mat-internal-form-field{
+    color: $color-d !important;
+  }
+
+  .NgxEditor__Wrapper, .NgxEditor__MenuBar{
+    border-color: $color-d !important;
+  }
+}
+
+// @media screen and (max-width: 350px) {
+//   body{
+//     font-size: xx-small;
+//   }
+// }

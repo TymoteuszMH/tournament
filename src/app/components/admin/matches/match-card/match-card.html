@@ -1,0 +1,62 @@
+<mat-card class="dragable" style="overflow: hidden;" cdkDrag cdkDragLockAxis="y">
+  <mat-card-content class="match-card">
+    <div>
+      @switch (match.faze) {
+        @case ('eliminations') {
+          <b>Eliminacje
+            @if(match.round){
+              <span>(Runda {{match.round}}.)</span>
+            }
+            @if(match.tier){
+              <span> - {{match.tier}} tier</span>
+            }
+          </b>
+        }
+        @case ('quarterfinals') {
+          <b>Ćwierćfinały</b>
+        }
+        @case ('semifinals') {
+          <b>Półfinały</b>
+        }
+        @case ('finale') {
+          @if(match.tier === "high"){
+            <b>Finał</b>
+          }@else {
+            <b>Mecz o 3. miejsce</b>
+          }
+        }
+      }
+    </div>
+
+    @let areEliminations = match.faze == 'eliminations';
+
+    <div class="match">
+      <b [style.width]="areEliminations ? '50%' : '25%'" style="text-align: start;" [class.winner]="match.teamOne.isWinner" [class.looser]="match.teamTwo.isWinner">{{match.teamOne.teamName}}</b>
+      @if(!areEliminations){
+        <span style="width: 50%; text-align: center;">{{match.teamOne.score}} - {{match.teamTwo.score}}</span>
+      }
+      <b [style.width]="areEliminations ? '50%' : '25%'" style="text-align: end;" [class.winner]="match.teamTwo.isWinner" [class.looser]="match.teamOne.isWinner">{{match.teamTwo.teamName}}</b>
+    </div>
+
+      @if(match.date){
+        <div>
+          {{match.date | date: "dd.MM.yyyy"}}
+        </div>
+      }
+
+      @if(match.date){
+        <div>
+          {{match.time | date: "HH:mm"}}
+        </div>
+      }
+
+    <div class="actions">
+      <button mat-stroked-button (click)="openEdit()">
+        <mat-icon>edit</mat-icon>Edytuj
+      </button>
+      <button mat-stroked-button (click)="deleteMatch()" class="button-warn">
+        <mat-icon>delete</mat-icon>Usuń
+      </button>
+    </div>
+  </mat-card-content>
+</mat-card>

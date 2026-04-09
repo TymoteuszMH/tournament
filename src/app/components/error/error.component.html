@@ -1,0 +1,9 @@
+<div style="text-align: center; display: flex; flex-direction: column; gap: 2rem;">
+  <h1 data-nosnippet>Błąd!</h1>
+  <span>Wystąpił błąd w czasie ładowania strony. Spróbuj odświeżyć, jeśli to nie zadziała, spróbuj ponownie później.</span>
+  <div class="center menu">
+      <button mat-raised-button (click)="errorService.retryNavigation()">
+        Odśwież
+      </button>
+  </div>
+</div>

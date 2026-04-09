@@ -1,0 +1,69 @@
+mat-card{
+  transition: all 1s;
+}
+
+mat-card:focus{
+  background-color: gray;
+  outline: none;
+}
+
+.match-card{
+  display: flex;
+  flex-direction: column;
+  gap: .5rem
+}
+
+.date{
+  display: flex;
+  flex-direction: row;
+  gap: .5rem;
+  margin-top: .5rem;
+}
+
+.stage{
+  width: 50%;
+  text-align: center;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: .2rem
+}
+
+.team{
+  width: 25%;
+  display: flex;
+}
+
+.teams{
+  display: flex;
+  flex-direction: row;
+  justify-content:space-between;
+  gap: .5rem;
+  b{
+    width: 45%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    text-wrap: nowrap;
+  }
+
+  b:first-child{
+    text-align: start;
+  }
+
+  b:last-child{
+    text-align: end;
+  }
+
+  span{
+    text-align: center;
+    width: 10%;
+  }
+}
+
+.team:first-child{
+  justify-content: start;
+}
+
+.team:last-child{
+  justify-content: end;
+}

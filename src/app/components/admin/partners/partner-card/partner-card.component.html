@@ -1,0 +1,28 @@
+<mat-card class="dragable" style="overflow: hidden;" cdkDrag cdkDragLockAxis="y">
+  <mat-card-content class="card">
+      <div class="drag">
+        <mat-icon cdkDragHandle>menu</mat-icon>
+      </div>
+      <div class="image">
+          <img [id]="partner.name"
+          [src]="partner.logo.dark ? partner.logo[theme.theme()] : partner.logo.light"
+          [alt]="partner.name"
+          [style]="`aspect-ratio: ${partner.photoSize.width}/${partner.photoSize.height};`"
+          >
+      </div>
+      <div class="info">
+          <h2>
+              {{partner.name}}
+          </h2>
+          <mat-checkbox [(ngModel)]="partner.show" disabled="true">Wyświetlony?</mat-checkbox>
+      </div>
+      <div class="actions">
+          <button mat-stroked-button (click)="openEdit()">
+              <mat-icon>edit</mat-icon>Edytuj
+          </button>
+          <button mat-stroked-button (click)="deletePartner()" class="button-warn">
+              <mat-icon>delete</mat-icon>Usuń
+          </button>
+      </div>
+  </mat-card-content>
+</mat-card>

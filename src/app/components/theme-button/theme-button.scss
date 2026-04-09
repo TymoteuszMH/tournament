@@ -1,0 +1,8 @@
+@use '../../../styles.scss';
+
+.theme-btn{
+  position: fixed;
+  z-index: 10;
+  bottom: .4rem;
+  right: .2rem;
+}

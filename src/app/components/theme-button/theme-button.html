@@ -1,0 +1,9 @@
+<div class="theme-btn">
+  <button mat-icon-button [matMenuTriggerFor]="menu">
+    <mat-icon aria-hidden="false" fontIcon="settings"></mat-icon>
+  </button>
+  <mat-menu class="menu" #menu="matMenu" xPosition="after" yPosition="above">
+    <mat-slide-toggle [checked]="theme.theme()=='dark'" (change)="theme.change()">Dark Mode</mat-slide-toggle>
+    <a style="color: black;" mat-flat-button routerLink="/admin">Admin</a>
+  </mat-menu>
+</div>

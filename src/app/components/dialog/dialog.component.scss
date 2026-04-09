@@ -1,0 +1,7 @@
+@use '../../../styles.scss';
+
+.theme{
+    h2, mat-dialog-content{
+        color: unset;
+    }
+}

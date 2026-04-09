@@ -1,0 +1,15 @@
+<div class="theme">
+    <h2 mat-dialog-title>
+        Utwórz nowe zapisy
+    </h2>
+    <mat-dialog-content>
+        <mat-form-field class="field" style="display: flex; justify-content: center; margin-top: 10px;" appearance="outline">
+            <mat-label>Nazwa drużyny</mat-label>
+            <input matInput #title>
+        </mat-form-field>
+    </mat-dialog-content>
+    <mat-dialog-actions>
+        <button mat-button mat-dialog-close (click)="dialogRef.close(title.value)" [disabled]="!title.value">Zapisz</button>
+        <button mat-button mat-dialog-close (click)="dialogRef.close()">Anuluj</button>
+    </mat-dialog-actions>
+</div>

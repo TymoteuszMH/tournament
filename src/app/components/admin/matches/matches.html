@@ -1,0 +1,24 @@
+<div class="site">
+  <div>
+      <button (click)="openForm()" mat-fab extended>
+          <mat-icon>add</mat-icon>
+          Dodaj mecz
+      </button>
+  </div>
+  <div>
+    <app-matches-filter [filters]="filters"/>
+  </div>
+  @if(matchesStore.loading()){
+    <app-spinner/>
+  }@else{
+    <div class="matches-list">
+      @for (match of filteredMatches(); track $index; let index = $index) {
+        <app-match-card [match]="match" />
+      }@empty {
+        <div class="center button-marg">
+          <h1 data-nosnippet>Brak meczy przy danym kryterium.</h1>
+        </div>
+      }
+    </div>
+  }
+</div>

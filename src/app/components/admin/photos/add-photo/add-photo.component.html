@@ -1,0 +1,17 @@
+<a class="admin-photo-card add-photo" target="_blank"
+    (click)="upload.click()"
+    (dragover)="onDragOver($event)"
+    (drop)="onDropSuccess($event)"
+  >
+  <input
+    type="file"
+    class="file-input"
+    accept="image/*"
+    multiple
+    (change)="onPhotoSelected($event)"
+    #upload
+    hidden="true"
+  />
+  <mat-icon>upload</mat-icon>
+  <span>Dodaj lub przeciągnij tu pliki</span>
+</a>

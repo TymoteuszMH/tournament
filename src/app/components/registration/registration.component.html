@@ -1,0 +1,114 @@
+<h1 class="page-title">Zapisy</h1>
+@if(!config.configReady() || teamsCount() === undefined) {
+  <app-registration-placeholder />
+} @else {
+  @let count = teamsCount() || 0;
+  @if (dateNow < parseDate(config.registerBegin())) {
+      <h2 data-nosnippet class="center">Rejestracja jeszcze się nie rozpoczeła!</h2>
+  }@else if (dateNow > parseDate(config.registerEnd(), true)) {
+      <h2 data-nosnippet class="center">Rejestracja już się zakończyła!</h2>
+  }@else if (!config.isTurnament() || count >= config.teamsLimit() ) {
+      <h2 data-nosnippet class="center">Rejestracja zamknięta</h2>
+  }@else{
+      <mat-stepper
+          [orientation]="width.screenWidth() > 800 ? 'horizontal' : 'vertical'"
+          style="width: 100%; height: 100%; background-color: transparent;" linear #stepper labelPosition="bottom">
+          <mat-step>
+              <div class="field">
+                  <label id="capitan-radio">Czy jesteś kapitanem drużyny?</label>
+                  <mat-radio-group
+                      class="radio"
+                      aria-labelledby="capitan-radio"
+                      [formControl]="isCapitan"
+                      matInput
+                      required>
+                      <mat-radio-button [value]="true">Tak, jestem.</mat-radio-button>
+                      <mat-radio-button [value]="false">Nie, nie jestem.</mat-radio-button>
+                  </mat-radio-group>
+                  <div>
+                      <button mat-button matStepperNext>Dalej</button>
+                  </div>
+              </div>
+          </mat-step>
+          @if(isCapitan.value){
+              <mat-step [stepControl]="teamName">
+                  <div class="field">
+                      <div class="text">Nazwa drużyny</div>
+                      <mat-form-field class="input" appearance="outline">
+                          <mat-label>Nazwa drużyny</mat-label>
+                          <input [formControl]="teamName" matInput>
+                          @if (teamName.hasError('required')) {
+                              <mat-error>Nazwa jest <strong>wymagana</strong></mat-error>
+                          }
+                      </mat-form-field>
+                      <div>
+                          <button [disabled]="!teamName.valid" mat-button matStepperNext>Dalej</button>
+                      </div>
+                  </div>
+              </mat-step>
+              @for(player of players; track player; let  i = $index){
+                  <mat-step [stepControl]="player">
+                      <form [formGroup]="player">
+                          <div class="field">
+                              @if (i==0){
+                                  <div class="text">Dane Kapitana</div>
+                              }@else{
+                                  <div class="text">Dane kolejnego gracza{{i == 5 ? "(Opcjonalny)" : ""}}</div>
+                              }
+
+                              <mat-form-field class="input" appearance="outline">
+                                  <mat-label>Email</mat-label>
+                                  <input type="email" matInput [formControl]="player.controls.email">
+                                  @if (player.controls.email.hasError('pattern') && !player.controls.email.hasError('required')) {
+                                      <mat-error>Wpisz poprawny adres email (000000{{'@'}}student.uwm.edu.pl)</mat-error>
+                                  }
+                                  @if (player.controls.email.hasError('required')) {
+                                      <mat-error>Email jest <strong>wymagany</strong></mat-error>
+                                  }
+                              </mat-form-field>
+                              <mat-form-field class="input" appearance="outline">
+                                  <mat-label>Nick {{this.config.tournamentType() == 'CS2' ? "Steam" : "Riot"}}</mat-label>
+                                  <input matInput [formControl]="player.controls.nick" [pattern]="config.pattern()">
+                                  @if (player.controls.nick.hasError('required')) {
+                                      <mat-error>Nick {{this.config.tournamentType() == 'CS2' ? "Steam" : "Riot"}} jest <strong>wymagany</strong></mat-error>
+                                  }
+                                  @if (player.controls.nick.hasError('pattern') && !player.controls.nick.hasError('required')) {
+                                      <mat-error>Wpisz poprawny nick{{this.config.tournamentType() == 'CS2' ? "" : " (nazwa#0000)"}} </mat-error>
+                                  }
+                              </mat-form-field>
+                              <div>
+                                  <button [disabled]="!player.valid" mat-button matStepperNext>Dalej</button>
+                              </div>
+                          </div>
+                          </form>
+                  </mat-step>
+              }
+              <mat-step>
+                      <div class="field">
+                          <mat-checkbox ng class="color" matInput [formControl]="statement">
+                              Oświadczam, że ja i każdy członek mojej drużyny akceptujemy regulamin 2. uczelnianego turnieju {{this.config.tournamentType() == 'CS2' ? "Counter Strike 2" : "Leauge of Legends"}} dla studentów UWM.
+                          </mat-checkbox>
+                          <div>
+                              <button [disabled]="!statement.value" mat-button matStepperNext>Dalej</button>
+                          </div>
+                      </div>
+              </mat-step>
+              <mat-step>
+                  <div class="field">
+                      <div class="text">Zapraszamy na Discorda turnieju: <a routerLink="{{this.config.discordLink()}}" target="_blank">{{this.config.discordLink()}}</a></div>
+                      <div>
+                          <button [disabled]="sent() || sending()" mat-button (click)="send()">Wyślij</button>
+                      </div>
+                  </div>
+              </mat-step>
+          }@else{
+              <mat-step>
+                  <div class="field">
+                      <div class="text">Musisz być kapitanem drużyny by zgłosić drużynę.</div>
+                      <button mat-button (click)="stepper.reset()">Reset</button>
+                  </div>
+              </mat-step>
+          }
+      </mat-stepper>
+  }
+}

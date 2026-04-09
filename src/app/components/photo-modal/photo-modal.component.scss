@@ -1,0 +1,16 @@
+@use '../../../styles.scss';
+
+.border{
+    border-radius: 30px;
+}
+
+.dark{
+    page{
+        transition: none;
+    }
+}
+
+img{
+    border-radius: 10px;
+    max-height: 40vh;
+}

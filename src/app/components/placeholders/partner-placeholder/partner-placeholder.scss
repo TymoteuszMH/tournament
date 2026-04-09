@@ -1,0 +1,17 @@
+.partner-height{
+  height: 100vh;
+  max-height: 9rem;
+  overflow: hidden;
+}
+
+@media screen and (max-width: 1300px) {
+  .partner-height{
+    max-height: 7rem !important;
+  }
+}
+
+@media screen and (max-width: 700px) {
+  .partner-height{
+    max-height: 5rem !important;
+  }
+}

@@ -1,0 +1,17 @@
+<div>
+  <nav mat-tab-nav-bar [tabPanel]="tabPanel">
+    @for (nav of adminNav; track $index) {
+      <a mat-tab-link [href]="`admin/${nav.href}`" spaLink [active]="router.url == `/admin/${nav.href}`">{{nav.label}}</a>
+    }
+  </nav>
+  <mat-tab-nav-panel #tabPanel></mat-tab-nav-panel>
+
+  <router-outlet />
+
+  <div class="center menu">
+    <button mat-raised-button (click)="userService.signOut()">
+      Wyloguj
+    </button>
+  </div>
+</div>
+

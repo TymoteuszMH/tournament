@@ -1,0 +1,40 @@
+@use '../../../../styles.scss' as g;
+
+input{
+    color: inherit !important;
+}
+
+input:disabled{
+    color: rgb(100, 100, 100) !important;
+    pointer-events: none;
+    user-select: none;
+}
+
+table{
+    padding: none !important;
+}
+
+.field{
+    width: 100%;
+}
+
+.center{
+    margin: 5px;
+    text-align: center;
+}
+
+.text{
+    color: g.$color-l;
+}
+
+.button-marg{
+    margin: 1.25rem;
+    justify-content: center;
+    display: flex;
+}
+
+.flex-col{
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}

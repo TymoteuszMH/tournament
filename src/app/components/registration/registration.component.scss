@@ -1,0 +1,26 @@
+@use '../../../styles.scss' as g;
+
+.radio {
+    display: flex;
+    flex-direction: column;
+    margin: 15px 0;
+    align-items: flex-start;
+}
+
+.field{
+  width: 100%;
+  text-align: center;
+  justify-content: center;
+  display: flex;
+  flex-direction: column;
+  padding-top: 20px;
+}
+
+.input{
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+.text{
+    margin-bottom: 15px;
+}

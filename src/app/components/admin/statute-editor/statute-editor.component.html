@@ -1,0 +1,54 @@
+<div class="site" style="overflow-x: hidden;">
+  <mat-tab-group>
+    <mat-tab label="CS2" id="CS2">
+      <div class="editor">
+        <div class="NgxEditor__Wrapper" (click)="editorCS2.view.focus()" style="margin-top: .75rem; min-height: 600px; cursor: text;">
+          <ngx-editor-menu
+            [editor]="editorCS2"
+            [toolbar]="toolbar"
+            [colorPresets]="[]"
+            (click)="$event.stopPropagation()"
+            style="cursor: auto;"
+          />
+          <ngx-editor
+            [editor]="editorCS2"
+            [ngModel]="htmlCS2()"
+            (ngModelChange)="htmlCS2.set($event)"
+            placeholder="Regulamin"
+            (click)="editorCS2.view.focus()"
+          />
+        </div>
+        <div class="center menu">
+          <button mat-raised-button (click)="submit('CS2', htmlCS2())">
+            Zapisz
+          </button>
+        </div>
+      </div>
+    </mat-tab>
+    <mat-tab label="LoL" id="LoL">
+      <div class="editor">
+        <div class="NgxEditor__Wrapper" (click)="editorLoL.view.focus()" style="margin-top: .75rem; min-height: 600px;">
+          <ngx-editor-menu
+            [editor]="editorLoL"
+            [toolbar]="toolbar"
+            [colorPresets]="[]"
+            (click)="$event.stopPropagation()"
+            style="cursor: auto;"
+          />
+          <ngx-editor
+            [editor]="editorLoL"
+            [ngModel]="htmlLoL()"
+            (ngModelChange)="htmlLoL.set($event)"
+            placeholder="Regulamin"
+            (click)="editorLoL.view.focus()"
+          />
+        </div>
+        <div class="center menu">
+          <button mat-raised-button (click)="submit('LoL', htmlLoL())">
+            Zapisz
+          </button>
+        </div>
+      </div>
+    </mat-tab>
+  </mat-tab-group>
+</div>

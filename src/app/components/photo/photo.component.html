@@ -1,0 +1,14 @@
+@if(loading()){
+    <!-- jeśli obraz się ładuje, wyświetlenie spinnera -->
+    <app-spinner/>
+}@else{
+    <!-- wyświetlenie załadowanego obrazu z użyciem ngOptimalizeImage -->
+    <img
+      [ngSrc]="url"
+      width="75"
+      height="100"
+      class="photo"
+      (click)="openDialog()"
+      loading="lazy"
+    />
+}

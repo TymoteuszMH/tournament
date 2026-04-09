@@ -1,0 +1,23 @@
+<div class="table">
+  @for (round of matchesBracket(); track round.roundNumber) {
+    <div class="column">
+      <header>RUNDA {{ round.roundNumber }}</header>
+
+      <div class="container">
+        @for (group of round.tiers; track group.name) {
+          <mat-card>
+            @if (!round.isSpecial) {
+              <mat-card-header>{{ group.name }}</mat-card-header>
+            }
+
+            <mat-card-content>
+              @for (m of group.matches; track $index) {
+                <app-bracket-card [match]="m" [areEliminations]="true"/>
+              }
+            </mat-card-content>
+          </mat-card>
+        }
+      </div>
+    </div>
+  }
+</div>

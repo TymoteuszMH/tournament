@@ -1,0 +1,25 @@
+.bracket {
+  border: var(--border-size) solid;
+  padding: 0.5rem;
+  min-width: 10rem;
+  font-size: 0.875rem;
+}
+
+.bracket.is-placeholder {
+  border-style: dashed;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 3rem;
+}
+
+.team {
+  display: flex;
+  justify-content: space-between;
+  line-height: 1.2rem;
+}
+
+.placeholder {
+  font-size: 0.7rem;
+  opacity: 0.5;
+}

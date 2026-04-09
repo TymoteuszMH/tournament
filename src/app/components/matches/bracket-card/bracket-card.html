@@ -1,0 +1,18 @@
+<div class="bracket" [style.cursor]="!!match ? 'pointer' : 'unset'" [class.is-placeholder]="!match" (click)="!!match ? scroll(match.id) : undefined">
+  @if (match) {
+    <div class="team" [class.winner]="match.teamOne.isWinner" [class.looser]="match.teamTwo.isWinner">
+      <span>{{ match.teamOne.teamName }}</span>
+      @if(!areEliminations){
+        <span>{{ match.teamOne.score }}</span>
+      }
+    </div>
+    <div class="team" [class.winner]="match.teamTwo.isWinner" [class.looser]="match.teamOne.isWinner">
+      <span>{{ match.teamTwo.teamName }}</span>
+      @if(!areEliminations){
+        <span>{{ match.teamTwo.score }}</span>
+      }
+    </div>
+  } @else {
+    <div class="placeholder">WKRÓTCE</div>
+  }
+</div>

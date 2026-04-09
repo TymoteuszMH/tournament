@@ -1,0 +1,29 @@
+<mat-form-field>
+    <mat-label>Szukaj...</mat-label>
+    <input matInput (keyup)="applyFilter($event)" placeholder="Tytuł" #input>
+</mat-form-field>
+@if (postsStore.loading()) {
+  <app-spinner/>
+}@else {
+    <div class="cards">
+        @for (post of postsStore.posts(); track post) {
+            <mat-card appearance="outlined">
+                <mat-card-header>
+                    <mat-card-title><b>{{post.title}}</b></mat-card-title>
+                    <mat-card-subtitle>{{post.createdAt}}</mat-card-subtitle>
+                </mat-card-header>
+                <mat-card-content class="card-text" [innerHTML]="stringToHTML(post.content)"/>
+                <mat-card-actions>
+                    <a mat-button [href]="'/post/'+post.id" spaLink>Szczegóły</a>
+                </mat-card-actions>
+            </mat-card>
+        }@empty {
+            <div>Brak postów</div>
+        }
+        @if(postsStore.posts().length < postsStore.size()){
+            <div class="center">
+                <button mat-button (click)="postsService.getPosts('more')">Załaduj więcej</button>
+            </div>
+        }
+    </div>
+}

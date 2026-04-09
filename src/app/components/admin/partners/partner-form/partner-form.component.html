@@ -1,0 +1,93 @@
+<div class="theme">
+  <h2 mat-dialog-title>
+    @if(data){
+        Edytuj Partnera
+    }@else{
+        Dodaj Partnera
+    }
+  </h2>
+  <mat-dialog-content>
+    <form id="partner-form" [formGroup]="partnerForm" class="site">
+      <div id="img-loader">
+        <mat-label>Logo</mat-label>
+        <mat-tab-group [preserveContent]="true" [contentTabIndex]="false">
+          <mat-tab label="Domyślne">
+            <input type="file" class="file-input" accept="image/*"
+            (change)="onFileSelected($event, false)" #fileUpload hidden="true">
+
+            <div class="file-upload">
+                @if(loadLogo()){
+                  <app-spinner/>
+                }
+                @else if(logoDefView()){
+                  <button class="img-upload-btn" (click)="fileUpload.click()" [disabled]="loadLogo()">
+                    <img [src]="logoDefView()" alt=""/>
+                  </button>
+                }@else{
+                  <button class="upload-btn" mat-fab (click)="fileUpload.click()" [disabled]="loadLogo()">
+                    <mat-icon>add</mat-icon>
+                  </button>
+                }
+            </div>
+            @if (partnerForm.get('defaultLogoName')?.touched && partnerForm.get('defaultLogoName')?.invalid) {
+              <mat-error>Logo jest wymagane!</mat-error>
+            }
+          </mat-tab>
+          <mat-tab label="Ciemny motyw">
+            <input type="file" class="file-input" accept="image/*"
+              (change)="onFileSelected($event, true)" #fileUploadDark hidden="true">
+
+            <div class="file-upload">
+                @if(loadLogo()){
+                  <app-spinner/>
+                }
+                @else if(logoDarkView()){
+                  <button class="img-upload-btn" (click)="fileUploadDark.click()" [disabled]="loadLogo()">
+                    <img [src]="logoDarkView()" alt=""/>
+                  </button>
+                }@else{
+                  <button class="upload-btn" mat-fab (click)="fileUploadDark.click()" [disabled]="loadLogo()">
+                    <mat-icon>add</mat-icon>
+                  </button>
+                }
+            </div>
+          </mat-tab>
+        </mat-tab-group>
+      </div>
+      <div id="content">
+        <div id="name">
+          <mat-form-field appearance="fill">
+            <mat-label>Nazwa</mat-label>
+            <input matInput formControlName="name">
+            @if (partnerForm.get('name')?.invalid) {
+              <mat-error>Nazwa jest wymagana!</mat-error>
+            }
+          </mat-form-field>
+        </div>
+        <div id="size">
+          <mat-form-field appearance="fill">
+            <mat-label>Szerokość logo</mat-label>
+            <input type="number" matInput formControlName="width">
+            @if (partnerForm.get('width')?.invalid) {
+              <mat-error>Szerokość jest wymagana!</mat-error>
+            }
+          </mat-form-field>
+          <mat-form-field appearance="fill">
+            <mat-label>Wysokość logo</mat-label>
+            <input type="number" matInput formControlName="height">
+            @if (partnerForm.get('height')?.invalid) {
+              <mat-error>Wysokość jest wymagana!</mat-error>
+            }
+          </mat-form-field>
+        </div>
+        <div id="show">
+          <mat-slide-toggle [ngModel]="partnerForm.get('show')?.value" formControlName="show">Pokazać?</mat-slide-toggle>
+        </div>
+      </div>
+    </form>
+  </mat-dialog-content>
+  <mat-dialog-actions>
+    <button mat-button mat-dialog-close (click)="submit()" [disabled]="partnerForm.invalid">Zapisz</button>
+    <button mat-button mat-dialog-close (click)="dialogRef.close()">Anuluj</button>
+  </mat-dialog-actions>
+</div>

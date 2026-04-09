@@ -1,0 +1,22 @@
+<h1 class="page-title">Panel Administratora</h1>
+<form class="form" [formGroup]="loginForm" (ngSubmit)="login()">
+  <h2>Logowanie</h2>
+  <!-- wpisywanie loginu -->
+  <mat-form-field class="field" appearance="outline" [style.margin]="0">
+    <mat-label>Login</mat-label>
+    <input matInput [formControl]="loginForm.controls.login" type="email">
+    @if (loginForm.controls.login.hasError('required')) {
+        <mat-error>Email jest <strong>wymagany</strong></mat-error>
+    }
+  </mat-form-field>
+  <!-- wpisywanie hasła -->
+  <mat-form-field class="field" appearance="outline" [style.margin]="0">
+      <mat-label>Hasło</mat-label>
+      <input matInput [formControl]="loginForm.controls.passwd" type="password">
+      @if (loginForm.controls.passwd.hasError('required')) {
+          <mat-error>Hasło jest <strong>wymagane</strong></mat-error>
+      }
+  </mat-form-field>
+
+  <button mat-flat-button [disabled]="!loginForm.valid" [style.margin]="0" type="submit" class="submit">Loguj</button>
+</form>

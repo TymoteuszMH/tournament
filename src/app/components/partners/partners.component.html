@@ -1,0 +1,17 @@
+@if(partners.length > 0){
+  <div class="partners">
+    @for (partner of partners; track partner) {
+      <img
+        [ngSrc]="`${partner.logo[theme.theme()]}`"
+        [id]="partner.name"
+        [alt]="partner.name"
+        [width]="partner.photoSize.width"
+        [height]="partner.photoSize.height"
+        placeholder="/placeholder.png"
+        [style]="{
+          'max-width': `calc(${(partner.photoSize.width / partner.photoSize.height) / totalRatio()} * 96%)`,
+        }"
+      />
+    }
+  </div>
+}

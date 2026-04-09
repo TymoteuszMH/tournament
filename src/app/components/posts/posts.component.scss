@@ -1,0 +1,13 @@
+.cards{
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.card-text{
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    overflow: hidden !important; 
+    margin: 0 16px;
+    padding: 0;
+}

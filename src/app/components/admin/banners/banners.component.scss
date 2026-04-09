@@ -1,0 +1,10 @@
+.banner-list{
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: space-evenly;
+}
+
+.banner-add{
+  cursor: pointer;
+}

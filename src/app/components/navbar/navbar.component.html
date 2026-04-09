@@ -1,0 +1,72 @@
+<div class="navbar">
+  <header>
+    <a class="logo" href="https://www.facebook.com/rwss.wmii" matTooltip="Fanpage RWSS WMII" target="_blank">
+      <img src="/favicon.png" width="100" height="48" alt="RWSS">
+    </a>
+  </header>
+
+  <div class="tabs">
+    <nav mat-tab-nav-bar [tabPanel]="tabPanel">
+        <a mat-tab-link href="/" spaLink [active]="router.url == '/'">Strona główna</a>
+        <a mat-tab-link href="/regulamin" spaLink [active]="router.url.includes('regulamin')">Regulamin</a>
+        @if (dateNow > parseDate(config.registerBegin()) && dateNow < parseDate(config.registerEnd(), true)) {
+          <a mat-tab-link href="/zapisy" spaLink [active]="router.url.includes('zapisy')">Zapisy</a>
+        }
+        @if(dateNow > parseDate(config.tournamentBegin()) && dateNow < parseDate(config.tournamentEnd(), true)) {
+          <a mat-tab-link href="/mecze" spaLink [active]="router.url.includes('mecze')">Mecze</a>
+        }
+        <a mat-tab-link href="/galeria" spaLink [active]="router.url.includes('galeria')">Galeria</a>
+        <a mat-tab-link href="/pytania" spaLink [active]="router.url.includes('pytania')">FAQ</a>
+        <a mat-tab-link href="/kontakt" spaLink [active]="router.url.includes('kontakt')">Kontakt</a>
+    </nav>
+    <mat-tab-nav-panel #tabPanel/>
+    <button class="wident" mat-icon-button (click)="snav.toggle()" [disabled]="width.screenWidth() >= 750">
+      <mat-icon>menu</mat-icon>
+    </button>
+  </div>
+</div>
+<mat-sidenav-container style="min-height: calc(100% - 61px);">
+  <mat-sidenav autoFocus="false" #snav [mode]="'over'" [fixedInViewport]="true" position="start" [opened]="snav.opened && width.screenWidth() < 750 && !router.navigated" fixedTopGap="60">
+    <mat-nav-list>
+      <a class="sidenav-link" mat-list-item href="/" spaLink [activated]="router.url == '/'" (click)="snav.close()">
+        <mat-icon matListItemIcon>home</mat-icon>
+        <span matListItemTitle>Strona główna</span>
+      </a>
+      <a class="sidenav-link" mat-list-item href="/regulamin" spaLink [activated]="router.url.includes('regulamin')" (click)="snav.close()">
+        <mat-icon matListItemIcon>policy</mat-icon>
+        <span matListItemTitle>Regulamin</span>
+      </a>
+      @if (dateNow > parseDate(config.registerBegin()) && dateNow < parseDate(config.registerEnd(), true)) {
+        <a class="sidenav-link" mat-list-item href="/zapisy" spaLink [activated]="router.url.includes('zapisy')" (click)="snav.close()">
+          <mat-icon matListItemIcon>app_registration</mat-icon>
+          <span matListItemTitle>Zapisy</span>
+        </a>
+      }
+      @if(dateNow > parseDate(config.tournamentBegin()) && dateNow < parseDate(config.tournamentEnd(), true)) {
+        <a class="sidenav-link" mat-list-item href="/mecze" spaLink [activated]="router.url.includes('mecze')" (click)="snav.close()">
+          <mat-icon matListItemIcon>sports_esports</mat-icon>
+          <span matListItemTitle>Mecze</span>
+        </a>
+      }
+
+      <a class="sidenav-link" mat-list-item href="/galeria" spaLink [activated]="router.url.includes('galeria')" (click)="snav.close()">
+        <mat-icon matListItemIcon>image</mat-icon>
+        <span matListItemTitle>Galeria</span>
+      </a>
+      <a class="sidenav-link" mat-list-item href="/pytania" spaLink [activated]="router.url.includes('pytania')" (click)="snav.close()">
+        <mat-icon matListItemIcon>help</mat-icon>
+        <span matListItemTitle>FAQ</span>
+      </a>
+      <a class="sidenav-link" mat-list-item href="/kontakt" spaLink [activated]="router.url.includes('kontakt')" (click)="snav.close()">
+        <mat-icon matListItemIcon>contact_page</mat-icon>
+        <span matListItemTitle>Kontakt</span>
+      </a>
+    </mat-nav-list>
+  </mat-sidenav>
+  <mat-sidenav-content style="width: 100%; margin-top: 61px;">
+    <main class="page">
+      <ng-content></ng-content>
+    </main>
+    <app-theme-button></app-theme-button>
+  </mat-sidenav-content>
+</mat-sidenav-container>

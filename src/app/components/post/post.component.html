@@ -1,0 +1,15 @@
+@defer (hydrate on idle) {
+    @if (post()) {
+        <div>
+            <h1>{{post()?.title}}</h1>
+            <h3>{{post()?.createdAt}}</h3>
+            <div [innerHTML]="post()?.content"></div>
+        </div>
+    }@else {
+        <div class="center">
+            <h1 data-nosnippet>Post nie istnieje</h1>
+        </div>
+    }
+}@placeholder (minimum 500ms) {
+    <app-post-placeholder/>
+}

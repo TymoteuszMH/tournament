@@ -1,0 +1,131 @@
+@if(tournamentsStore.loading()){
+  <app-spinner/>
+}@else{
+  <div class="site">
+    <div>
+      <button (click)="openForm()" mat-fab extended>
+        <mat-icon>add</mat-icon>
+        Dodaj turniej
+      </button>
+    </div>
+    <mat-accordion>
+      @for(tournament of tournamentsStore.tournaments(); track tournament){
+        <mat-expansion-panel>
+          <mat-expansion-panel-header>
+            <mat-panel-title>{{tournament.title}}</mat-panel-title>
+          </mat-expansion-panel-header>
+
+          <mat-accordion>
+            <div class="center">
+              <p>
+                Liczba Drużyn: {{tournament.teams.length}}
+              </p>
+            </div>
+            @for (team of tournament.teams; track team;) {
+              <mat-expansion-panel>
+
+                <mat-expansion-panel-header>
+                  <mat-panel-title> {{team.teamName}} </mat-panel-title>
+                </mat-expansion-panel-header>
+                  <mat-form-field class="field" style="display: flex; justify-content: center;" (dblclick)="enableInput(teamName)" appearance="outline">
+                    <mat-label>Nazwa drużyny</mat-label>
+                    <input name="email" matInput #teamName
+                        [(ngModel)]="team.teamName"
+                        (focusout)="saveField(tournament.title, teamName)"
+                        (keydown.enter)="saveField(tournament.title, teamName)"
+                        disabled>
+                  </mat-form-field>
+                <!-- <div style="display: flex; justify-content: center;">
+                  <mat-form-field appearance="outline">
+                    <mat-label>Nazwa drużyny</mat-label>
+                    <input matInput [value]="team.teamName" #teamName>
+                  </mat-form-field>
+                  <button
+                    style="margin-top: 10px;"
+                    mat-flat-button
+                    (click)="saveField(tournament.title)"
+                    [disabled]="team.teamName == teamName.value"
+                    >
+                    Zapisz
+                  </button>
+
+                </div>
+        -->
+                <table mat-table [dataSource]="team.players" class="mat-elevation-z8 team-table">
+                  <ng-container matColumnDef="cap">
+                    <th mat-header-cell *matHeaderCellDef>Kapitan</th>
+                    <td class="table-field" mat-cell *matCellDef="let el; let i = index;">
+                        <mat-checkbox [(ngModel)]="team.players[i].captain" (change)="saveField(tournament.title)"></mat-checkbox>
+                    </td>
+                  </ng-container>
+
+                  <ng-container matColumnDef="email">
+                    <th mat-header-cell *matHeaderCellDef>Email</th>
+                    <td class="table-field" mat-cell *matCellDef="let el; let i = index;">
+                        <mat-form-field class="field" (dblclick)="enableInput(emailField)" appearance="outline">
+                            <input name="email" matInput #emailField
+                                [(ngModel)]="team.players[i].email"
+                                (focusout)="saveField(tournament.title, emailField)"
+                                (keydown.enter)="saveField(tournament.title, emailField)"
+                                disabled>
+                        </mat-form-field>
+                    </td>
+                  </ng-container>
+
+                  <ng-container matColumnDef="nick">
+                    <th mat-header-cell *matHeaderCellDef>Nick</th>
+                    <td class="table-field" mat-cell *matCellDef="let el; let i = index;">
+                      <mat-form-field class="field" (dblclick)="enableInput(nickField)" appearance="outline">
+                        <input name="nick" matInput #nickField
+                            [(ngModel)]="team.players[i].nick"
+                            (focusout)="saveField(tournament.title, nickField)"
+                            (keydown.enter)="saveField(tournament.title, nickField)"
+                            disabled>
+                      </mat-form-field>
+                    </td>
+                  </ng-container>
+
+                  <tr mat-header-row *matHeaderRowDef="['cap', 'email', 'nick']"></tr>
+                  <tr mat-row *matRowDef="let row; columns: ['cap', 'email', 'nick'];"></tr>
+
+                </table>
+
+                <div class="center flex-col">
+
+                  @if(team.createdAt){
+                      <b>Data utworzenia: {{team.createdAt}}</b>
+                  }
+
+                  <button mat-stroked-button extended class="button-warn" (click)="deleteTeam(tournament.title, team.teamName)">
+                    <mat-icon>delete</mat-icon>
+                    Usuń drużynę
+                  </button>
+
+                </div>
+
+              </mat-expansion-panel>
+
+            }@empty{
+              <div class="center">
+                <span>
+                    Brak drużyn
+                </span>
+              </div>
+            }
+            <div class="button-marg" style="display: flex; flex-direction: column; gap: .5rem">
+              <button mat-stroked-button (click)="downloadExcel(tournament.title)" [disabled]="isDownloading()">
+                <mat-icon>download</mat-icon>
+                Pobierz XLSX
+              </button>
+
+              <button mat-stroked-button (click)="openDelete(tournament.title)" class="button-warn">
+                  <mat-icon>delete</mat-icon>
+                  Usuń
+              </button>
+            </div>
+          </mat-accordion>
+        </mat-expansion-panel>
+      }
+    </mat-accordion>
+  </div>
+}

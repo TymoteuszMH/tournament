@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="pl" id="html">
+<head>
+  <script>
+    const theme = localStorage.getItem('theme');
+    if(theme && theme == 'dark'){
+      document.getElementById('html')?.classList.add('dark');
+    }
+  </script>
+  <meta charset="utf-8">
+  <title>Turnieje e-sportowe UWM</title>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "Turnieje e-sportowe UWM",
+      "alternateName": ["E-sport UWM", "Turniej UWM", "Studencki Turniej E-sportowy"],
+      "url": "https://turniej.web.app/"
+    }
+  </script>
+  <base href="/">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta property="og:site_name" content="Turnieje E-sportowe UWM" />
+  <meta property="og:locale" content="pl_PL" />
+  <meta name="description" content="Turnieje e-sportowe dla studentów UWM, organizowany przez RWSS WMII.">
+  <link rel="icon" type="image/x-icon" href="/favicon.png">
+  <link rel="preconnect" href="https://firebasestorage.googleapis.com">
+</head>
+<body id="body">
+  <app-root style="height: 100%;"></app-root>
+</body>
+</html>

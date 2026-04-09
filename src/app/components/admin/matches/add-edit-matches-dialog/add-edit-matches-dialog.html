@@ -1,0 +1,152 @@
+<div class="theme">
+    <h2 mat-dialog-title>
+        @if(data){
+            Edytuj post
+        }@else{
+            Dodaj post
+        }
+    </h2>
+    <mat-dialog-content>
+        <form class="site">
+          <div class="datetime">
+            <mat-form-field>
+              <mat-label>Data</mat-label>
+              <input matInput [matDatepicker]="date" [formField]="matchForm.date">
+              <mat-hint>DD.MM.YYYY</mat-hint>
+              <mat-datepicker-toggle matIconSuffix [for]="date"></mat-datepicker-toggle>
+              <mat-datepicker #date></mat-datepicker>
+            </mat-form-field>
+
+            <mat-form-field>
+              <mat-label>Godzina</mat-label>
+              <input matInput [matTimepicker]="time" [formField]="matchForm.time">
+              <mat-hint>HH:MM</mat-hint>
+              <mat-timepicker-toggle matIconSuffix [for]="time"/>
+              <mat-timepicker #time/>
+            </mat-form-field>
+          </div>
+
+          <div style="width: 100%;">
+            <mat-form-field class="field" appearance="outline" style="width: inherit;">
+              <mat-label>Obecny turniej</mat-label>
+              <mat-select [formField]="matchForm.tournament">
+                @for(title of tournamentsResorces.value(); track title){
+                  <mat-option [value]="title">{{title}}</mat-option>
+                }
+              </mat-select>
+              @if(matchForm.tournament().errors()[0]){
+                <mat-error>{{matchForm.tournament().errors()[0].message}}</mat-error>
+              }
+            </mat-form-field>
+          </div>
+
+          <div style="width: 100%;">
+            <mat-form-field class="field" appearance="outline" style="width: inherit;">
+              <mat-label>Faza</mat-label>
+              <mat-select [formField]="matchForm.faze">
+                <mat-option [value]="'eliminations'">Eliminacje</mat-option>
+                <mat-option [value]="'quarterfinals'">Ćwierćfinały</mat-option>
+                <mat-option [value]="'semifinals'">Półfinały</mat-option>
+                <mat-option [value]="'finale'">Finał</mat-option>
+              </mat-select>
+              @if(matchForm.faze().errors()[0]){
+                <mat-error>{{matchForm.faze().errors()[0].message}}</mat-error>
+              }
+            </mat-form-field>
+          </div>
+
+          @let areEliminations = matchForm.faze().value() == 'eliminations';
+
+          @if(areEliminations){
+            <div class="datetime">
+
+              <mat-form-field appearance="fill" style="width: 50%;">
+                <mat-label>Runda</mat-label>
+                <input type="number" matInput [formField]="matchForm.round">
+                @if(matchForm.round().errors()[0]){
+                  <mat-error>{{matchForm.round().errors()[0].message}}</mat-error>
+                }
+              </mat-form-field>
+
+              <mat-form-field class="field" appearance="outline" style="width: inherit;">
+                <mat-label>Tier</mat-label>
+                <mat-select [formField]="matchForm.tier">
+                  <mat-option [value]="'low'">Low</mat-option>
+                  <mat-option [disabled]="[2,4].includes(matchForm.round().value())" [value]="'mid'">Mid</mat-option>
+                  <mat-option [value]="'high'">High</mat-option>
+                </mat-select>
+                @if(matchForm.tier().errors()[0]){
+                  <mat-error>{{matchForm.tier().errors()[0].message}}</mat-error>
+                }
+              </mat-form-field>
+            </div>
+          }@else if(matchForm.faze().value() == 'finale'){
+            <mat-form-field class="field" appearance="outline" style="width: 100%;">
+              <mat-label>Tier</mat-label>
+              <mat-select [formField]="matchForm.tier">
+                <mat-option [value]="'low'">Mecz o 3. miejsce</mat-option>
+                <mat-option [value]="'high'">Finał</mat-option>
+              </mat-select>
+              @if(matchForm.tier().errors()[0]){
+                <mat-error>{{matchForm.tier().errors()[0].message}}</mat-error>
+              }
+            </mat-form-field>
+          }
+
+          <div style="width: 100%;">
+            <mat-form-field class="field" appearance="outline" style="width: inherit;">
+              <mat-label>1. drużyna turniej</mat-label>
+              <mat-select [formField]="matchForm.teamOne.teamName">
+                @for(team of teamsResorces.value(); track team){
+                  <mat-option [value]="team">{{team}}</mat-option>
+                }
+              </mat-select>
+              @if(matchForm.teamOne.teamName().errors().length > 0){
+                <mat-error>{{matchForm.teamOne.teamName().errors()[0].message}}</mat-error>
+              }
+            </mat-form-field>
+
+            @if(!areEliminations){
+              <mat-form-field appearance="fill" style="width: 100%;">
+                <mat-label>Wynik</mat-label>
+                <input type="number" matInput [formField]="matchForm.teamOne.score">
+              </mat-form-field>
+            }
+
+            <div class="field">
+              <mat-slide-toggle [formField]="matchForm.teamOne.isWinner"><span class="text">Wygrany</span></mat-slide-toggle>
+            </div>
+
+          </div>
+
+          <div style="width: 100%;">
+            <mat-form-field class="field" appearance="outline" style="width: inherit;">
+              <mat-label>2. drużyna turniej</mat-label>
+              <mat-select [formField]="matchForm.teamTwo.teamName">
+                @for(team of teamsResorces.value(); track team){
+                  <mat-option [value]="team">{{team}}</mat-option>
+                }
+              </mat-select>
+              @if(matchForm.teamTwo.teamName().errors().length > 0){
+                <mat-error>{{matchForm.teamTwo.teamName().errors()[0].message}}</mat-error>
+              }
+            </mat-form-field>
+
+            @if(!areEliminations){
+              <mat-form-field appearance="fill" style="width: 100%;">
+                <mat-label>Wynik</mat-label>
+                <input type="number" matInput [formField]="matchForm.teamTwo.score">
+              </mat-form-field>
+            }
+            <div class="field">
+              <mat-slide-toggle [formField]="matchForm.teamTwo.isWinner"><span class="text">Wygrany</span></mat-slide-toggle>
+            </div>
+
+          </div>
+        </form>
+    </mat-dialog-content>
+    <mat-dialog-actions>
+        <button mat-button mat-dialog-close (click)="onSubmit()" [disabled]="!this.matchForm().valid()">Zapisz</button>
+        <button mat-button mat-dialog-close>Anuluj</button>
+    </mat-dialog-actions>
+</div>

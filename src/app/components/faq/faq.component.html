@@ -1,0 +1,22 @@
+<h1 class="page-title">Pytania i odpowiedzi</h1>
+<mat-accordion>
+  @for(faq of faqs(); track faq){
+    <mat-expansion-panel>
+      <mat-expansion-panel-header>
+        <mat-panel-title>{{faq.question}}</mat-panel-title>
+      </mat-expansion-panel-header>
+
+      <mat-accordion>
+        <div [innerHtml]="formatToHtml(faq.anwser)">
+        </div>
+      </mat-accordion>
+    </mat-expansion-panel>
+  }@empty{
+    <div class="center">
+      Brak pytań
+    </div>
+  }
+</mat-accordion>
+<div class="center" style="margin-top: 1rem; gap: .25rem">
+  Nie znalazłeś swojego pytania? <a href="/kontakt" spaLink>Napisz do nas</a>
+</div>

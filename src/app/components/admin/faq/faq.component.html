@@ -1,0 +1,63 @@
+<div class="site">
+  <div>
+    <button class="" (click)="openForm()" mat-fab extended>
+      <mat-icon>add</mat-icon>
+      Dodaj pytanie
+    </button>
+  </div>
+  @if(faqStore.loading()){
+    <app-spinner/>
+  }@else{
+    <div>
+      <mat-form-field>
+        <mat-label>Szukaj...</mat-label>
+        <input matInput (keyup)="applyFilter($event)" placeholder="Tytuł" #input>
+      </mat-form-field>
+      <div class="mat-elevation-z8 no-overflow questions-table">
+        <mat-table [dataSource]="dataSource()" matSort>
+          <ng-container matColumnDef="index" sticky>
+            <mat-header-cell *matHeaderCellDef>Nr.</mat-header-cell>
+            <mat-cell *matCellDef="let index = index"> {{index + 1}} </mat-cell>
+          </ng-container>
+
+          <ng-container matColumnDef="question">
+            <mat-header-cell class="mat-center" *matHeaderCellDef mat-sort-header>Pytanie</mat-header-cell>
+            <mat-cell *matCellDef="let row"> {{row.question}} </mat-cell>
+          </ng-container>
+
+          <ng-container matColumnDef="visible">
+            <mat-header-cell class="mat-center" *matHeaderCellDef>Widoczne</mat-header-cell>
+            <mat-cell *matCellDef="let row"> <mat-checkbox disabled [checked]="row.visible" /> </mat-cell>
+          </ng-container>
+
+          <ng-container matColumnDef="actions" stickyEnd>
+            <mat-header-cell class="mat-center" *matHeaderCellDef />
+            <mat-cell *matCellDef="let row">
+              <button mat-icon-button [matMenuTriggerFor]="menu" aria-label="Akcje">
+                <mat-icon>more_vert</mat-icon>
+              </button>
+              <mat-menu #menu="matMenu">
+                    <button mat-menu-item (click)="openForm(row)">
+                      <mat-icon>edit</mat-icon>
+                      Edytuj
+                    </button>
+                    <button mat-menu-item (click)="openDelete(row.id)" style="color: red;">
+                        <mat-icon style="color: red;">delete</mat-icon>
+                        Usuń
+                    </button>
+              </mat-menu>
+            </mat-cell>
+          </ng-container>
+
+          <mat-header-row mat-header-row *matHeaderRowDef="displayedColumns; sticky: true"></mat-header-row>
+          <mat-row mat-row *matRowDef="let row; columns: displayedColumns;"></mat-row>
+
+          <!-- Row shown when there is no matching data. -->
+          <mat-row *matNoDataRow>
+              <mat-cell class="mat-cell" colspan="3">Brak postów</mat-cell>
+          </mat-row>
+        </mat-table>
+      </div>
+    </div>
+  }
+</div>

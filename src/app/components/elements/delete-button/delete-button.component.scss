@@ -1,0 +1,13 @@
+.delete-btn{
+  position: absolute;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  right: -.7rem;
+  top: -.7rem;
+  z-index: 20;
+  width: 2rem !important;
+  height: 2rem !important;
+  min-width: unset;
+}

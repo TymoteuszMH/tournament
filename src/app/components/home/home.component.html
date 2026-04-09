@@ -1,0 +1,53 @@
+<div>
+  <app-partners [partners]="partners()"/>
+  <div class="banner">
+      @if(currentBanners().length > 1){
+        <carousel class="slider-container"
+          [infinite]="true"
+          [autoPlay]="true"
+          [autoPlayInterval]="5000"
+          [animationTimingMs]="2000"
+          [autoPlayAtStart]="true"
+          [displayAutoPlayControls]="false"
+          [enableMouseDrag]="false"
+          [enableTouch]="false"
+          [slideToShow]="1"
+          [slideToScroll]="1"
+          [dots]="false"
+          [arrows]="false"
+          [counter]="false"
+        >
+          <ng-template #carouselViewContainer #carouselTemplateRef>
+            @for(banner of currentBanners(); track banner){
+              <div class="carousel-slide">
+                  <img class="carousel-img" [src]="banner">
+              </div>
+            }
+          </ng-template>
+        </carousel>
+        <!-- JEBAĆ TĄ KARUZELE, MÓJ BOŻE 3H SZUKAŁEM ODPOWIEDNIEJ BIBLIOTEKI, jak coś to ngx-carousel-ease -->
+      }@else if(currentBanners().length == 1){
+        <img
+          [ngSrc]="currentBanners()[0]"
+          width="500"
+          height="200"
+          alt="baner"
+          placeholder="blur"
+          priority
+        />
+      }
+  </div>
+
+
+  <div class="text">
+      <h1 data-nosnippet>O projekcie</h1>
+      <div class="line">Inicjatywa powstała w 2022 roku z pomysłu Rady Wydziałowej Samorządu Studenckiego Wydziału Matematyki i Informatyki, który zaproponował studentom wydziału udział w turnieju Counter-Strike:Global Offensive. Wydarzenie spotkało się z ogromnym entuzjazmem zarówno ze strony uczestników, jak i widzów. Zachęceni sukcesem, w kolejnym roku postanowiliśmy rozszerzyć nasz event na całą uczelnię.</div>
+      <div class="line">Zgromadziliśmy wtedy 15 drużyn, które rywalizowały o nagrody. Nowością była transmisja wszystkich rozgrywek na żywo, która okazała się strzałem w dziesiątkę, ponieważ każda drużyna zebrała grono swoich kibiców, którzy wiernie wspierali swoich kolegów. </div>
+      <div class="line">Turniej przyciągnął uwagę lokalnych firm, z którymi nawiązaliśmy współpracę. Już w tym roku planujemy kolejną edycję i z radością zapraszamy do udziału studentów ze wszystkich wydziałów. </div>
+      <div class="line">Jesteśmy również otwarci na nowe partnerstwa, które pomogą nam w dalszym rozwoju inicjatywy.</div>
+  </div>
+
+  <div class="mt">
+      <app-posts />
+  </div>
+</div>

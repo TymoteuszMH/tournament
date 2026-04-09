@@ -1,0 +1,42 @@
+<div class="theme">
+    <h2 mat-dialog-title>
+        @if(data){
+            Edytuj post
+        }@else{
+            Dodaj post
+        }
+    </h2>
+    <mat-dialog-content>
+        <form [formGroup]="postForm" class="site">
+          <div>
+            <mat-form-field style="width: 100%;" class="field" appearance="outline">
+              <mat-label>Tytuł</mat-label>
+              <input matInput formControlName="title">
+            </mat-form-field>
+          </div>
+
+          <div class="NgxEditor__Wrapper field" (click)="editor.view.focus()" style="margin-top: .75rem; min-height: 600px; cursor: text;">
+              <ngx-editor-menu
+                  [editor]="editor"
+                  [toolbar]="toolbar"
+                  [colorPresets]="[]"
+                  (click)="$event.stopPropagation()"
+              />
+              <ngx-editor
+                  [editor]="editor"
+                  placeholder="Napisz coś..."
+                  formControlName="content"
+                  (click)="editor.view.focus()"
+              />
+          </div>
+
+          <div style="margin-top: 1rem;">
+            <mat-slide-toggle matInput formControlName="visible">Widoczne?</mat-slide-toggle>
+          </div>
+        </form>
+    </mat-dialog-content>
+    <mat-dialog-actions>
+        <button mat-button mat-dialog-close (click)="submit()" [disabled]="postForm.invalid">Zapisz</button>
+        <button mat-button mat-dialog-close>Anuluj</button>
+    </mat-dialog-actions>
+</div>

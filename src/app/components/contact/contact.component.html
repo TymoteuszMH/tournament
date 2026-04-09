@@ -1,0 +1,31 @@
+<h1 class="page-title">Kontakt</h1>
+<form class="form" [formGroup]="form" #formDirective="ngForm" (submit)="send(formDirective)" novalidate>
+    <!-- wpisywanie maila -->
+    <mat-form-field class="field" appearance="outline">
+        <mat-label>Email</mat-label>
+        <input type="email" matInput formControlName="email">
+        @if (form.get('email')?.invalid) {
+            <mat-error>Wpisz poprawny adres email</mat-error>
+        }
+    </mat-form-field>
+    <!-- wpisywanie imienia i nazwiska -->
+    <mat-form-field class="field" appearance="outline">
+        <mat-label>Imię i nazwisko</mat-label>
+        <input matInput formControlName="name">
+        @if (form.get('name')?.invalid) {
+            <mat-error>Imię i nazwisko są <strong>wymagane</strong></mat-error>
+        }
+    </mat-form-field>
+    <!-- wiadomość -->
+    <mat-form-field class="field" >
+        <mat-label>Wiadomość</mat-label>
+        <textarea matInput formControlName="message"></textarea>
+        @if (form.get('message')?.invalid) {
+            <mat-error>Wiadomość jest <strong>wymagana</strong></mat-error>
+        }
+    </mat-form-field>
+    <button mat-flat-button [disabled]="!form.valid" type="submit" class="submit">Wyślij</button>
+    <span class="center" style="gap: .3rem; margin-top: 2rem;">Lub napisz do nas na <a href="mailto:wmii@russ.uwm.edu.pl" target="_blank">
+      wmii{{'@'}}russ.uwm.edu.pl
+    </a></span>
+</form>

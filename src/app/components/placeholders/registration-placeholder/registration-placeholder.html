@@ -1,0 +1,8 @@
+<div class="placeholders">
+  <div style="width: 100%;">
+    <ngx-skeleton-loader count="1" [animation]="theme.theme() === 'dark' ? 'pulse-dark' : 'pulse'" />
+  </div>
+  <div style="width: 60%;">
+    <ngx-skeleton-loader [theme]="{height: '200px', width: '100%'}" count="1" appearance="square" [animation]="theme.theme() === 'dark' ? 'pulse-dark' : 'pulse'" />
+  </div>
+</div>

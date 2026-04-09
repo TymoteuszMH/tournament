@@ -1,0 +1,13 @@
+@use '../../../styles.scss';
+
+.form{
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: .5rem;
+
+  .field{
+    width: 100%;
+  }
+}

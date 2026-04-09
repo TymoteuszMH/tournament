@@ -1,0 +1,71 @@
+<mat-card style="overflow: hidden;" [id]="match.id" tabindex="-1" (mousedown)="$event.preventDefault()">
+  <mat-card-content class="match-card">
+    <div class="teams">
+      <b [class.winner]="match.teamOne.isWinner" [class.looser]="match.teamTwo.isWinner">
+        {{match.teamOne.teamName}}
+      </b>
+      <span>vs</span>
+      <b [class.winner]="match.teamTwo.isWinner" [class.looser]="match.teamOne.isWinner">
+        {{match.teamTwo.teamName}}
+      </b>
+    </div>
+    <div class="match">
+      @if(match.faze != "eliminations"){
+        <div class="team" >
+          <span>
+            ({{match.teamOne.score}})
+          </span>
+        </div>
+      }
+
+      <div class="stage">
+        @switch (match.faze) {
+          @case ('eliminations') {
+            <b>Eliminacje</b>
+            @if(match.round){
+              <span>(Runda {{match.round}}.)</span>
+            }
+            @if(match.tier){
+              <span> - {{match.tier}} tier</span>
+            }
+          }
+          @case ('quarterfinals') {
+            <b>Ćwierćfinały</b>
+          }
+          @case ('semifinals') {
+            <b>Półfinały</b>
+          }
+          @case ('finale') {
+            @if(match.tier === "high"){
+              <b>Finał</b>
+            }@else {
+              <b>Mecz o 3. miejsce</b>
+            }
+          }
+        }
+      </div>
+      @if(match.faze != "eliminations"){
+        <div class="team" >
+          <span>
+            ({{match.teamTwo.score}})
+          </span>
+        </div>
+      }
+    </div>
+
+      @if(match.date){
+        <div class="date">
+          <span>{{match.date | date: "dd.MM.yyyy"}}</span>
+          @if(match.date){
+            <span> - </span><u>{{match.time | date: "HH:mm"}}</u>
+          }
+        </div>
+      }
+      @if(match.date && isToday(match.date)){
+        <div class="date">
+          <a mat-flat-button href="https://www.twitch.tv/wmiirwssgaming" target="_blank">Oglądaj nas tutaj</a>
+        </div>
+      }
+
+  </mat-card-content>
+</mat-card>

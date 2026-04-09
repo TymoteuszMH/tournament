@@ -1,0 +1,13 @@
+@if(matchesStore.loading()){
+  <app-spinner/>
+}@else{
+  <div class="matches-list">
+    @for (match of matches(); track match; let index = $index) {
+      <app-match-card [match]="match" />
+    }@empty {
+      <div class="center button-marg">
+        <h1 data-nosnippet>Brak Meczy</h1>
+      </div>
+    }
+  </div>
+}

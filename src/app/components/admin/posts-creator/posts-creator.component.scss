@@ -1,0 +1,46 @@
+.posts-table{
+  border-radius: .5rem;
+  overflow: hidden;
+}
+
+mat-table {
+  width: 100%;
+  overflow: auto;
+}
+
+.button-marg{
+  margin: 1.25rem;
+  justify-content: center;
+  display: flex;
+}
+
+.mat-mdc-header-cell, .mat-mdc-cell{
+  padding-inline: .5rem;
+}
+
+.mat-column-title{
+  text-wrap: nowrap;
+  display: block;
+  text-overflow: ellipsis;
+  align-content: center;
+  min-width: 300px;
+  width: 100%;
+}
+
+.mat-column-createdAt{
+  text-wrap: nowrap;
+  min-width: 150px;
+  max-width: calc((100% - 75px) / 4);
+}
+
+.mat-column-actions, .mat-column-index, .mat-column-visible{
+  min-width: 50px;
+  max-width: 50px;
+  align-items: center;
+  justify-content: center;
+}
+
+.mat-column-visible{
+  min-width: 100px;
+  max-width: 100px;
+}

@@ -1,0 +1,10 @@
+.site{
+  gap: 0;
+}
+
+.photos-list{
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: space-evenly;
+}

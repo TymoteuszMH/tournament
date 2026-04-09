@@ -1,0 +1,8 @@
+<h1 class="page-title">Regulamin</h1>
+<div class="statute">
+  @defer (hydrate on idle) {
+    <div [innerHtml]="html()"></div>
+  } @placeholder (minimum 500ms) {
+    <app-statute-placeholder/>
+  }
+</div>

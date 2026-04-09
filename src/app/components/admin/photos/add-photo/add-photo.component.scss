@@ -1,0 +1,11 @@
+.add-photo{
+  cursor: pointer;
+  width: 16rem !important;
+}
+
+.add-photo, mat-icon{
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-self: center;
+}

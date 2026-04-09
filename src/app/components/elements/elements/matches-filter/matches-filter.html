@@ -1,0 +1,52 @@
+<mat-accordion>
+  <mat-expansion-panel>
+    <mat-expansion-panel-header>Filtry</mat-expansion-panel-header>
+    <div>
+      <mat-form-field [style.width]="'100%'">
+        <mat-label>Data</mat-label>
+        <input matInput [matDatepicker]="date" [value]="filters().date" (dateChange)="handleDate(dateInput.value)" #dateInput>
+        <mat-hint>DD.MM.YYYY</mat-hint>
+        <mat-datepicker-toggle matIconSuffix [for]="date"></mat-datepicker-toggle>
+        <mat-datepicker #date></mat-datepicker>
+      </mat-form-field>
+
+      <mat-form-field [style.width]="'100%'">
+        <mat-label>Szukaj drużyny...</mat-label>
+        <input matInput [value]="filters().team" (keyup)="handleOnChange('team', team.value)" #team>
+      </mat-form-field>
+
+      <mat-form-field [style.width]="'100%'">
+        <mat-label>Faza</mat-label>
+        <mat-select [value]="filters().faze" (valueChange)="handleOnChange('faze', faze.value)" #faze>
+          <mat-option>Brak</mat-option>
+          <mat-option [value]="'eliminations'">Eliminacje</mat-option>
+          <mat-option [value]="'quarterfinals'">Ćwierćfinały</mat-option>
+          <mat-option [value]="'semifinals'">Półfinały</mat-option>
+          <mat-option [value]="'finale'">Finał</mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field [style.width]="'100%'">
+        <mat-label>Runda</mat-label>
+        <input type="number" matInput [value]="filters().round" (keyup)="handleOnChange('round', round.value)" #round>
+      </mat-form-field>
+
+      <mat-form-field [style.width]="'100%'">
+        <mat-label>Tier</mat-label>
+        <mat-select [value]="filters().tier" (valueChange)="handleOnChange('tier', tier.value)" #tier>
+          <mat-option>Brak</mat-option>
+          <mat-option [value]="'low'">Low</mat-option>
+          <mat-option [value]="'mid'">Mid</mat-option>
+          <mat-option [value]="'high'">High</mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <div class="center">
+        <button mat-stroked-button (click)="clearFilters()" class="button-warn">
+            <mat-icon>delete</mat-icon>
+            Wyczyść
+        </button>
+      </div>
+    </div>
+  </mat-expansion-panel>
+</mat-accordion>

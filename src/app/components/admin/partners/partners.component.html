@@ -1,0 +1,21 @@
+<div class="site">
+  <div>
+      <button (click)="openForm()" mat-fab extended>
+          <mat-icon>add</mat-icon>
+          Dodaj partnera
+      </button>
+  </div>
+  @if(partenrsStore.loading()){
+    <app-spinner/>
+  }@else{
+    <div class="partners-list" cdkDropList (cdkDropListDropped)="drop($event)">
+      @for (partner of partenrsStore.partners(); track partner.name; let index = $index) {
+        <app-partner-card [partner]="partner"/>
+      }@empty {
+        <div class="center button-marg">
+          <h1 data-nosnippet>Brak partnerów</h1>
+        </div>
+      }
+    </div>
+  }
+</div>

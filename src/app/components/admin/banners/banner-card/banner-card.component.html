@@ -1,0 +1,7 @@
+<div class="admin-photo-card" style="max-height: 10rem !important;">
+  <delete-button (click)="deleteBanner()" />
+  <a target="_blank">
+      <app-photo [url]="banner.url"/>
+      <div style="height: 1rem;" class="center">{{banner.theme == "dark" ? "Ciemny" : "Jasny"}} motyw</div>
+  </a>
+</div>

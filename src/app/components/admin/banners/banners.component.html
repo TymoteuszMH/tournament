@@ -1,0 +1,38 @@
+<mat-tab-group class="site">
+  <mat-tab label="CS2" id="CS2">
+    @if(bannersStore.loading()){
+      <app-spinner/>
+    }@else{
+      <div class="banner-list">
+          <a class="admin-photo-card banner-add" target="_blank" (click)="openForm('CS2')">
+              <mat-icon>add</mat-icon>
+          </a>
+
+          @for(banner of bannersStore.CS2().light; track banner){
+            <app-banner-card [banner]="{url: banner, theme: 'light', type: 'CS2'}" />
+          }
+
+          @for(banner of bannersStore.CS2().dark; track banner){
+            <app-banner-card [banner]="{url: banner, theme: 'dark', type: 'CS2'}" />
+          }
+      </div>
+    }
+  </mat-tab>
+  <mat-tab label="LoL" id="LoL">
+    @if(bannersStore.loading()){
+      <app-spinner/>
+    }@else{
+      <div class="banner-list">
+          <a class="admin-photo-card banner-add" target="_blank" (click)="openForm('LoL')">
+              <mat-icon>add</mat-icon>
+          </a>
+          @for(banner of bannersStore.LoL().light; track banner){
+            <app-banner-card [banner]="{url: banner, theme: 'light', type: 'LoL'}" />
+          }
+          @for(banner of bannersStore.LoL().dark; track banner){
+            <app-banner-card [banner]="{url: banner, theme: 'dark', type: 'LoL'}" />
+          }
+      </div>
+    }
+  </mat-tab>
+</mat-tab-group>

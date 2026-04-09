@@ -1,0 +1,24 @@
+<h1 class="page-title">Galeria</h1>
+<mat-accordion>
+  @for (tournament of names(); track tournament) {
+    <mat-expansion-panel>
+      <mat-expansion-panel-header>
+        <mat-panel-title>{{tournament.replaceAll("_", " ")}}</mat-panel-title>
+      </mat-expansion-panel-header>
+      <div class="photos">
+        <div class="photos-list">
+          <!-- pętla do wyświetlania zdjęć -->
+          @for (photo of photos()[tournament]; track photo) {
+            <a class="photo photo-card" target="_blank">
+              <app-photo [url]="photo.url"/>
+            </a>
+          }
+        </div>
+      </div>
+    </mat-expansion-panel>
+  }@empty {
+    <h2 class="center">
+      Brak zdjęć
+    </h2>
+  }
+</mat-accordion>

@@ -1,0 +1,30 @@
+<div class="table">
+  @for (faze of matchesBracket(); track faze.faze) {
+    <div class="column">
+      <div class="container">
+        @for (group of faze.tiers; track group.name) {
+          <mat-card>
+            <mat-card-header>
+              @if(faze.faze !== "finale"){
+                {{faze.faze | translateFaze}}
+              }@else {
+                @if(group.name == 'high'){
+                  Finał
+                }@else {
+                  Mecz o 3.
+                }
+              }
+            </mat-card-header>
+
+            <mat-card-content>
+              @for (m of group.matches; track $index) {
+                <app-bracket-card [match]="m"/>
+              }
+            </mat-card-content>
+          </mat-card>
+        }
+      </div>
+    </div>
+  }
+</div>
+

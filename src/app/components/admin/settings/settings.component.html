@@ -1,0 +1,84 @@
+<div class="site">
+  <div class="center">
+    <div class="field">
+      <mat-slide-toggle #isTurnament [checked]="configStore.isTurnament()"><span class="text">Strona włączona</span></mat-slide-toggle>
+    </div>
+  </div>
+
+  <div>
+    <mat-form-field class="field" appearance="outline">
+      <mat-label>Rodzaj turnieju</mat-label>
+      <mat-select #tournamentType [value]="configStore.tournamentType()">
+        <mat-option [value]="'CS2'">CS2</mat-option>
+        <mat-option [value]="'LoL'">LoL</mat-option>
+      </mat-select>
+    </mat-form-field>
+  </div>
+
+  <div>
+    <mat-form-field class="field" appearance="outline">
+      <mat-label>Obecny turniej</mat-label>
+      <mat-select #currentTournament [value]="configStore.currentTournament()">
+        @for(title of tournamentsNames(); track title){
+          <mat-option [value]="title">{{title}}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+  </div>
+
+  <div>
+    <mat-form-field class="field" appearance="outline">
+      <mat-label>Liczba drużyn</mat-label>
+      <input matInput #teamsLimit type="number" [value]="configStore.teamsLimit()">
+    </mat-form-field>
+  </div>
+
+  <div>
+    <mat-form-field class="field" appearance="outline">
+      <mat-label>Link do DC</mat-label>
+      <input matInput #discordLink [value]="configStore.discordLink()">
+    </mat-form-field>
+  </div>
+
+  <div>
+    <mat-form-field class="field">
+      <mat-label>Początek i koniec rejestracji</mat-label>
+      <mat-date-range-input [rangePicker]="register">
+        <input matStartDate #registerBegin [value]="configStore.registerBegin()" placeholder="Początek">
+        <input matEndDate #registerEnd [value]="configStore.registerEnd()" placeholder="Koniec">
+      </mat-date-range-input>
+      <mat-datepicker-toggle matIconSuffix [for]="register"></mat-datepicker-toggle>
+      <mat-date-range-picker touchUi  #register></mat-date-range-picker>
+    </mat-form-field>
+  </div>
+
+  <div>
+    <mat-form-field class="field">
+      <mat-label>Początek i koniec turnieju</mat-label>
+      <mat-date-range-input [rangePicker]="tournament">
+        <input matStartDate #tournamentBegin [value]="configStore.tournamentBegin()" placeholder="Początek">
+        <input matEndDate #tournamentEnd [value]="configStore.tournamentEnd()" placeholder="Koniec">
+      </mat-date-range-input>
+      <mat-datepicker-toggle matIconSuffix [for]="tournament"></mat-datepicker-toggle>
+      <mat-date-range-picker touchUi  #tournament></mat-date-range-picker>
+    </mat-form-field>
+  </div>
+
+
+  <div class="center">
+    <button mat-raised-button (click)="submit(
+      {isTurnament: isTurnament.checked,
+        tournamentType: tournamentType.value,
+        currentTournament: currentTournament.value,
+        teamsLimit: stringToNum(teamsLimit.value),
+        discordLink: discordLink.value,
+        registerBegin: dateRefactor(registerBegin.value),
+        registerEnd: dateRefactor(registerEnd.value),
+        tournamentBegin: dateRefactor(tournamentBegin.value),
+        tournamentEnd: dateRefactor(tournamentEnd.value)}
+    )">
+      Zapisz
+    </button>
+  </div>
+
+</div>

@@ -1,0 +1,33 @@
+<div class="theme">
+  <h2 mat-dialog-title>
+    Dodaj baner
+  </h2>
+  <mat-dialog-content>
+    <form [formGroup]="banerForm" class="site">
+      <div class="field">
+        <mat-label>Baner</mat-label>
+        <input type="file" class="file-input" accept="image/*" (change)="onFileSelected($event)" #fileUpload hidden>
+        <button class="banner-preview" (click)="fileUpload.click()" [disabled]="loading()">
+          @if(file() === null){
+            <mat-icon>add</mat-icon>
+          }@else{
+            <img [src]="filePreview()" alt=""/>
+          }
+        </button>
+      </div>
+      <div id="content">
+        <div id="theme">
+          <mat-label id="theme">Motyw</mat-label>
+          <mat-radio-group aria-labelledby="theme" formControlName="theme" (ngModel)="banerForm.get('theme')?.value">
+            <mat-radio-button value="light">Jasny</mat-radio-button>
+            <mat-radio-button value="dark">Ciemny</mat-radio-button>
+          </mat-radio-group>
+        </div>
+      </div>
+    </form>
+  </mat-dialog-content>
+  <mat-dialog-actions>
+    <button mat-button (click)="submit()" [disabled]="!file() || banerForm.invalid || loading()">Zapisz</button>
+    <button mat-button mat-dialog-close (click)="dialogRef.close()">Anuluj</button>
+  </mat-dialog-actions>
+</div>

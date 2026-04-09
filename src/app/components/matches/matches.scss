@@ -1,0 +1,83 @@
+:host {
+  --border-size: 0.0625rem;
+}
+
+.table {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 1rem;
+  padding: 1rem;
+  min-height: 40rem;
+  overflow-y: hidden;
+  overflow-x: auto;
+}
+
+header {
+  font-size: 0.75rem;
+  font-weight: bold;
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  flex-grow: 1;
+  gap: 1rem;
+  position: relative;
+}
+
+mat-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  position: relative;
+}
+
+mat-card-header {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  text-align: center;
+  padding: .75rem;
+  padding-bottom: 0;
+}
+
+mat-card-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: .75rem;
+  padding-top: 0;
+}
+
+.match-card {
+  border: var(--border-size) solid;
+  padding: 0.5rem;
+  min-width: 10rem;
+  font-size: 0.875rem;
+}
+
+.match-card.is-placeholder {
+  border-style: dashed;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 3rem;
+}
+
+.team {
+  display: flex;
+  justify-content: space-between;
+  line-height: 1.2rem;
+}
+
+.placeholder {
+  font-size: 0.7rem;
+  opacity: 0.5;
+}
